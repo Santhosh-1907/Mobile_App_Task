@@ -1,13 +1,18 @@
-import { ScreenContent } from 'components/ScreenContent';
-import { StatusBar } from 'expo-status-bar';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { initNotifications } from "./src/lib/notifications";
 
-import './global.css';
+export default function RootLayout() {
+  useEffect(() => {
+    // Safe to call: asks permission only when needed
+    initNotifications();
+  }, []);
 
-export default function App() {
   return (
     <>
-      <ScreenContent title="Home" path="App.tsx"></ScreenContent>
-      <StatusBar style="auto" />
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }} />
     </>
   );
 }
